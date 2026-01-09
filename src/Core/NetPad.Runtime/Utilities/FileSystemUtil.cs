@@ -86,7 +86,9 @@ public static class FileSystemUtil
         foreach (var file in dir.GetFiles())
         {
             var targetFilePath = Path.Combine(destinationDir, file.Name);
-            file.CopyTo(targetFilePath);
+
+            var dest = file.CopyTo(targetFilePath);
+            dest.IsReadOnly = false;
         }
 
         if (recursive)
